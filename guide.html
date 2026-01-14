@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Guide Rubik's Cube — Débutant & CFOP</title>
+
+  <style>
+    /* ====== THEME GLOBAL ====== */
+    :root {
+      --bg: #0e0e10;
+      --text: #f5f5f5;
+      --card: #151518;
+      --border: #333;
+      --accent: #4caf50;
+    }
+
+    body.light {
+      --bg: #f5f5f5;
+      --text: #111;
+      --card: #ffffff;
+      --border: #ccc;
+      --accent: #2e7d32;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: 0.25s;
+    }
+
+    /* ====== MENU PREMIUM ====== */
+    .top-menu {
+      width: 100%;
+      background: #111;
+      border-bottom: 1px solid #333;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .menu-left {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .menu-btn {
+      padding: 8px 14px;
+      background: #1a1a1d;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .menu-btn:hover {
+      background: #222;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .menu-btn.active {
+      background: #1f1f23;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lang-select {
+      background: #1e1e22;
+      color: white;
+      border: 1px solid #555;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    /* ====== SWITCH LIGHT/DARK ====== */
+    .switch-container {
+      width: 60px;
+      height: 30px;
+      background: #333;
+      border-radius: 30px;
+      position: relative;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .switch-ball {
+      width: 26px;
+      height: 26px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: 0.3s;
+    }
+
+    body.light .switch-container {
+      background: #bbb;
+    }
+
+    body.light .switch-ball {
+      left: 32px;
+      background: #fff;
+    }
+
+    /* ====== CONTENU ====== */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .tab-button {
+      padding: 10px 16px;
+      cursor: pointer;
+      background: var(--card);
+      border: none;
+      border-right: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .tab-button.active {
+      background: #1f1f23;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .tab-content {
+      display: none;
+      padding: 10px 4px 0 4px;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    h2 {
+      margin-top: 10px;
+      font-size: 20px;
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+    }
+
+    .step {
+      margin: 10px 0;
+      padding: 8px 10px;
+      background: var(--card);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .step-title {
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .algo {
+      font-family: monospace;
+      background: #111;
+      padding: 4px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== MENU PREMIUM ===== -->
+<header class="top-menu">
+  <div class="menu-left">
+
+    <!-- SWITCH LIGHT/DARK -->
+    <div class="switch-container" onclick="toggleTheme()">
+      <div class="switch-ball"></div>
+    </div>
+
+    <a href="guide.html" class="menu-btn active" data-i18n="menu_guide">Guide CFOP / Débutant</a>
+    <a href="rubik.html" class="menu-btn" data-i18n="menu_ollpll">OLL / PLL</a>
+  </div>
+
+  <select id="lang" class="lang-select">
+    <option value="fr">🇫🇷 FR</option>
+    <option value="en">🇬🇧 EN</option>
+  </select>
+</header>
+
+<div class="container">
+
+  <!-- ONGLET BARRE -->
+  <div class="tabs">
+    <button class="tab-button active" onclick="openTab('debutant')" data-i18n="tab_beginner">
+      Méthode débutante
+    </button>
+    <button class="tab-button" onclick="openTab('cfop')" data-i18n="tab_cfop">
+      Méthode CFOP
+    </button>
+  </div>
+
+  <!-- ONGLET DEBUTANT -->
+  <div id="tab-debutant" class="tab-content active">
+    <h2 data-i18n="beginner_title">Méthode débutante (Layer by Layer)</h2>
+
+    <div class="step">
+      <div class="step-title" data-i18n="b1_title">1. Faire la croix blanche</div>
+      <p data-i18n="b1_text">Objectif : former une croix blanche avec les arêtes alignées.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-title" data-i18n="b2_title">2. Placer les coins blancs</div>
+      <p data-i18n="b2_text">Algorithme principal : <span class="algo">R U R'</span></p>
+    </div>
+
+    <div class="step">
+      <div class="step-title" data-i18n="b3_title">3. Deuxième couche</div>
+      <p data-i18n="b3_text">Deux algorithmes :</p>
+      <ul>
+        <li><span class="algo">U R U' R' U' F' U F</span></li>
+        <li><span class="algo">U' L' U L U F U' F'</span></li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-title" data-i18n="b4_title">4. Croix jaune</div>
+      <p><span class="algo">F R U R' U' F'</span></p>
+    </div>
+
+    <div class="step">
+      <div class="step-title" data-i18n="b5_title">5. Orienter la face jaune</div>
+      <p><span class="algo">R U R' U R U2 R'</span></p>
+    </div>
+
+    <div class="step">
+      <div class="step-title" data-i18n="b6_title">6. Placer les coins jaunes</div>
+      <p><span class="algo">U R U' L' U R' U' L</span></p>
+    </div>
+
+    <div class="step">
+      <div class="step-title" data-i18n="b7_title">7. Placer les arêtes jaunes</div>
+      <p><span class="algo">R U R' U R U2 R'</span></p>
+    </div>
+  </div>
+
+  <!-- ONGLET CFOP -->
+  <div id="tab-cfop" class="tab-content">
+    <h2 data-i18n="cfop_title">Méthode CFOP</h2>
+
+    <h3 data-i18n="c1_title">1. CROSS</h3>
+    <p data-i18n="c1_text">Faire une croix optimisée en planifiant les arêtes.</p>
+
+    <h3 data-i18n="c2_title">2. F2L</h3>
+    <p data-i18n="c2_text">Insérer les paires coin + arête.</p>
+
+    <h3 data-i18n="c3_title">3. OLL</h3>
+    <p data-i18n="c3_text">Orienter la dernière couche (2-look possible).</p>
+
+    <h3 data-i18n="c4_title">4. PLL</h3>
+    <p data-i18n="c4_text">Permuter les pièces de la dernière couche.</p>
+  </div>
+
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+function openTab(tabName) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+
+  document.getElementById('tab-' + tabName).classList.add('active');
+
+  const buttons = document.querySelectorAll('.tab-button');
+  if (tabName === 'debutant') buttons[0].classList.add('active');
+  else buttons[1].classList.add('active');
+}
+
+/* ===== SWITCH THEME ===== */
+function toggleTheme() {
+  document.body.classList.toggle("light");
+}
+
+/* ===== TRADUCTION ===== */
+const translations = {
+  fr: {
+    menu_guide: "Guide CFOP / Débutant",
+    menu_ollpll: "OLL / PLL",
+    tab_beginner: "Méthode débutante",
+    tab_cfop: "Méthode CFOP",
+    beginner_title: "Méthode débutante (Layer by Layer)",
+    b1_title: "1. Faire la croix blanche",
+    b1_text: "Objectif : former une croix blanche avec les arêtes alignées.",
+    b2_title: "2. Placer les coins blancs",
+    b2_text: "Algorithme principal : R U R'",
+    b3_title: "3. Deuxième couche",
+    b3_text: "Deux algorithmes :",
+    b4_title: "4. Croix jaune",
+    b5_title: "5. Orienter la face jaune",
+    b6_title: "6. Placer les coins jaunes",
+    b7_title: "7. Placer les arêtes jaunes",
+    cfop_title: "Méthode CFOP",
+    c1_title: "1. CROSS",
+    c1_text: "Faire une croix optimisée en planifiant les arêtes.",
+    c2_title: "2. F2L",
+    c2_text: "Insérer les paires coin + arête.",
+    c3_title: "3. OLL",
+    c3_text: "Orienter la dernière couche (2-look possible).",
+    c4_title: "4. PLL",
+    c4_text: "Permuter les pièces de la dernière couche."
+  },
+
+  en: {
+    menu_guide: "CFOP / Beginner Guide",
+    menu_ollpll: "OLL / PLL",
+    tab_beginner: "Beginner Method",
+    tab_cfop: "CFOP Method",
+    beginner_title: "Beginner Method (Layer by Layer)",
+    b1_title: "1. Make the white cross",
+    b1_text: "Goal: build a white cross with aligned edges.",
+    b2_title: "2. Insert white corners",
+    b2_text: "Main algorithm: R U R'",
+    b3_title: "3. Second layer",
+    b3_text: "Two algorithms:",
+    b4_title: "4. Yellow cross",
+    b5_title: "5. Orient the yellow face",
+    b6_title: "6. Place yellow corners",
+    b7_title: "7. Place yellow edges",
+    cfop_title: "CFOP Method",
+    c1_title: "1. CROSS",
+    c1_text: "Build an optimized cross by planning edges.",
+    c2_title: "2. F2L",
+    c2_text: "Insert corner-edge pairs.",
+    c3_title: "3. OLL",
+    c3_text: "Orient the last layer (2-look possible).",
+    c4_title: "4. PLL",
+    c4_text: "Permute the last layer pieces."
+  }
+};
+
+document.getElementById("lang").addEventListener("change", function () {
+  const lang = this.value;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+});
+</script>
+
+</body>
+</html>
